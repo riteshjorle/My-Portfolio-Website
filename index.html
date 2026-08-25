@@ -776,6 +776,21 @@
     overflow-y: auto;
   }
 }
+.mobile-scroll-hint {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  .mobile-scroll-hint {
+    display: block;
+    text-align: center;
+    color: #06B6D4;
+    font-size: 13px;
+    padding: 8px 0;
+    opacity: 0.8;
+  }
+}
+    
     
   </style>
 
@@ -873,6 +888,9 @@
           </li>
 
         </ul>
+        <div class="mobile-scroll-hint">
+  ↓ Scroll for more
+</div>
       </div>
     </div>
   </nav>
