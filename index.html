@@ -758,6 +758,25 @@
   }
 
 }
+@media (max-width: 767px) {
+  .modal {
+    z-index: 20000 !important;
+  }
+
+  .modal-backdrop {
+    z-index: 19999 !important;
+  }
+
+  .modal-dialog {
+    margin: 90px 15px 20px;
+  }
+
+  .modal-content {
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+  }
+}
+    
   </style>
 
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
@@ -2146,6 +2165,20 @@ revealOnScroll();
         .catch((error) => console.error("Service Worker error:", error));
     });
   }
+</script>
+  <script>
+document.querySelectorAll(".navbar-nav .nav-link").forEach(link => {
+  link.addEventListener("click", function () {
+
+    const navbar = document.getElementById("navbar");
+
+    if (navbar.classList.contains("show")) {
+      const collapse = bootstrap.Collapse.getOrCreateInstance(navbar);
+      collapse.hide();
+    }
+
+  });
+});
 </script>
 </body>
 </html>
