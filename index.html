@@ -46,6 +46,30 @@
     line-height: 1.2;
   }
 }
+    /* ================= MOBILE MODAL FIX ================= */
+
+.modal {
+  z-index: 20000 !important;
+}
+
+.modal-backdrop {
+  z-index: 19999 !important;
+}
+
+.modal-dialog {
+  margin-top: 100px;
+}
+
+@media (max-width: 767px) {
+  .modal-dialog {
+    margin: 90px 15px 20px;
+  }
+
+  .modal-content {
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+  }
+}
     html {
       scroll-behavior: smooth;
     }
