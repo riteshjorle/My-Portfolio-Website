@@ -812,58 +812,37 @@
  #training .card {
   height: auto !important;
 }   
-/* ================= MOBILE HOVER FIX ================= */
-
 @media (hover: none) and (pointer: coarse) {
 
-  /* Buttons */
-  .btn:hover,
-  .btn-primary:hover,
-  .btn-outline-warning:hover,
-  .btn-outline-primary:hover,
+  .btn:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .btn-primary:hover {
+    color: #fff !important;
+    background-color: #0d6efd !important;
+    border-color: #0d6efd !important;
+  }
+
+  .btn-outline-warning:hover {
+    color: #ffc107 !important;
+    background-color: transparent !important;
+    border-color: #ffc107 !important;
+  }
+
+  .btn-outline-primary:hover {
+    color: #0d6efd !important;
+    background-color: transparent !important;
+    border-color: #0d6efd !important;
+  }
+
   .btn-outline-danger:hover {
-    transform: none !important;
-    box-shadow: none !important;
-  }
-
-  /* Social Icons */
-  .social-icon:hover {
-    transform: none !important;
-    box-shadow: none !important;
-    background: rgba(27, 27, 27, 0.9) !important;
-  }
-
-  /* Cards */
-  .card:hover,
-  .profile-box:hover,
-  .education-card:hover {
-    transform: none !important;
-    box-shadow: none !important;
-  }
-
-  .card:hover img {
-    transform: none !important;
-  }
-
-  /* Other hover elements */
-  .navbar-nav .nav-link:hover,
-  .navbar-brand:hover,
-  .navbar-toggler:hover,
-  .github-btn:hover,
-  .gitlab-btn:hover,
-  #about img:hover {
-    transform: none !important;
-    box-shadow: none !important;
-    text-shadow: none !important;
-  }
-
-  /* Touch highlight */
-  a,
-  button {
-    -webkit-tap-highlight-color: transparent;
+    color: #dc3545 !important;
+    background-color: transparent !important;
+    border-color: #dc3545 !important;
   }
 }
-    
   </style>
 
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
