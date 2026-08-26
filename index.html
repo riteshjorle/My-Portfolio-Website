@@ -807,6 +807,40 @@
  #training .card {
   height: auto !important;
 }   
+/* ================================
+   MOBILE TOUCH FIX
+   Prevents hover effects from getting stuck
+   ================================ */
+
+@media (hover: none) and (pointer: coarse) {
+
+  /* Disable hover transformations on touch devices */
+  *:hover {
+    transform: none !important;
+  }
+
+  /* Remove hover-related visual effects */
+  button:hover,
+  a:hover,
+  .btn:hover,
+  .social-icon:hover,
+  .card:hover,
+  .project-card:hover,
+  .tech-card:hover {
+    transform: none !important;
+  }
+
+  /* Make sure touch doesn't keep elements in hover state */
+  button,
+  a,
+  .btn,
+  .social-icon,
+  .card,
+  .project-card,
+  .tech-card {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
     
   </style>
 
