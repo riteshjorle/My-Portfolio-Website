@@ -6,7 +6,7 @@ This portfolio showcases my **education, technologies, projects, skills, trainin
 
 ## 🔗 Live Portfolio
 
-**[Visit My Portfolio]([https://your-portfolio-url.vercel.app/](https://my-portfolio-website-hazel-kappa.vercel.app/))**
+🌐 **[Visit My Portfolio](https://my-portfolio-website-hazel-kappa.vercel.app/)**
 
 ---
 
