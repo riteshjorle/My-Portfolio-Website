@@ -1,5 +1,13 @@
 const { app, BrowserWindow, shell } = require("electron");
 
+app.setPath(
+  "userData",
+  "C:\\Users\\rites\\AppData\\Local\\MyPortfolioElectron"
+);
+
+const WEBSITE_URL =
+  "https://my-portfolio-website-hazel-kappa.vercel.app/";
+
 function createWindow() {
   const win = new BrowserWindow({
     width: 1200,
@@ -13,10 +21,14 @@ function createWindow() {
     }
   });
 
-  // Load your live Vercel portfolio
-  win.loadURL("https://my-portfolio-website-hazel-kappa.vercel.app/");
+  win.webContents.setUserAgent(
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) " +
+    "AppleWebKit/537.36 (KHTML, like Gecko) " +
+    "Chrome/140.0.0.0 Safari/537.36"
+  );
 
-  // Open external links in the default browser
+  win.loadURL(WEBSITE_URL);
+
   win.webContents.setWindowOpenHandler(({ url }) => {
     shell.openExternal(url);
     return { action: "deny" };
