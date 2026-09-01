@@ -1609,12 +1609,24 @@
 
     <div class="row justify-content-center">
       <form id="contact-form" class="p-4 rounded shadow text-start" style="width: 100%; max-width: 850px;">
+        <input type="hidden" name="time" id="form-time">
         <div class="mb-3">
           <label class="form-label">Name</label>
 
           <input
             type="text"
             name="name"
+            class="form-control bg-dark text-white border-0"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Mobile No</label>
+
+          <input
+            type="tel"
+            name="phone"
             class="form-control bg-dark text-white border-0"
             required
           />
@@ -1887,25 +1899,28 @@
   });
 
   document
-    .getElementById("contact-form")
-    .addEventListener("submit", function (event) {
-      event.preventDefault();
+  .getElementById("contact-form")
+  .addEventListener("submit", function (event) {
+    event.preventDefault();
 
-      emailjs.sendForm(
-        "service_1w4g919",
-        "template_74m5j7d",
-        this
-      ).then(
-        function () {
-          alert("Message sent successfully!");
-          document.getElementById("contact-form").reset();
-        },
-        function (error) {
-          alert("Failed to send message. Please try again.");
-          console.log(error);
-        }
-      );
-    });
+    document.getElementById("form-time").value =
+      new Date().toLocaleString();
+
+    emailjs.sendForm(
+      "service_1w4g919",
+      "template_74m5j7d",
+      this
+    ).then(
+      function () {
+        alert("Message sent successfully!");
+        document.getElementById("contact-form").reset();
+      },
+      function (error) {
+        alert("Failed to send message. Please try again.");
+        console.log(error);
+      }
+    );
+  });
 </script>
   </body>
 </html>
