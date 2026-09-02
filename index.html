@@ -1601,20 +1601,31 @@
     </section>
     <!-- ================= CONTACT ================= -->
 
-    <section id="contact"  class="py-5">
-     <div class="container">
+    <!-- ================= CONTACT ================= -->
+
+<section id="contact" class="py-5">
+  <div class="container">
+
     <h2 class="text-center fw-bold mb-5" style="color: #06b6d4">
       <b>Contact Me</b>
     </h2>
 
     <div class="row justify-content-center">
-      <form id="contact-form" class="p-4 rounded shadow text-start" style="width: 100%; max-width: 850px;">
+      <form
+        id="contact-form"
+        class="p-4 rounded shadow text-start"
+        style="width: 100%; max-width: 850px;"
+      >
+
         <input type="hidden" name="time" id="form-time">
+
+        <!-- NAME -->
         <div class="mb-3">
-          <label class="form-label">Name</label>
+          <label for="name" class="form-label">Name</label>
 
           <input
             type="text"
+            id="name"
             name="name"
             class="form-control bg-dark text-white border-0"
             placeholder="Enter your name"
@@ -1622,23 +1633,29 @@
           />
         </div>
 
+        <!-- MOBILE -->
         <div class="mb-3">
-          <label class="form-label">Mobile No</label>
+          <label for="phone" class="form-label">Mobile No</label>
 
           <input
             type="tel"
+            id="phone"
             name="phone"
             class="form-control bg-dark text-white border-0"
             placeholder="Enter your mobile number"
+            maxlength="10"
+            inputmode="numeric"
             required
           />
         </div>
 
+        <!-- EMAIL -->
         <div class="mb-3">
-          <label class="form-label">Email</label>
+          <label for="email" class="form-label">Email</label>
 
           <input
             type="email"
+            id="email"
             name="email"
             class="form-control bg-dark text-white border-0"
             placeholder="example@gmail.com"
@@ -1646,10 +1663,12 @@
           />
         </div>
 
+        <!-- MESSAGE -->
         <div class="mb-3">
-          <label class="form-label">Message</label>
+          <label for="message" class="form-label">Message</label>
 
           <textarea
+            id="message"
             name="message"
             class="form-control bg-dark text-white border-0"
             placeholder="Write your message..."
@@ -1658,9 +1677,82 @@
           ></textarea>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-md">
+        <!-- SEND OTP -->
+        <button
+          type="button"
+          id="sendOtpBtn"
+          class="btn btn-primary btn-md w-100"
+        >
+          <b>Send OTP</b>
+        </button>
+
+
+        <!-- ================= OTP SECTION ================= -->
+
+        <div id="otpSection" class="mt-4" style="display: none;">
+
+          <div class="mb-3">
+            <label for="otp" class="form-label">
+              Enter OTP
+            </label>
+
+            <input
+              type="text"
+              id="otp"
+              class="form-control bg-dark text-white border-0 text-center"
+              placeholder="Enter 6-digit OTP"
+              maxlength="6"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+            />
+          </div>
+
+          <!-- TIMER -->
+          <div class="text-center mb-3">
+            <span id="otpTimer" class="text-warning fw-bold">
+              OTP expires in 01:00
+            </span>
+          </div>
+
+          <!-- VERIFY -->
+          <button
+            type="button"
+            id="verifyOtpBtn"
+            class="btn btn-success w-100"
+          >
+            <b>Verify OTP</b>
+          </button>
+
+          <!-- RESEND -->
+          <button
+            type="button"
+            id="resendOtpBtn"
+            class="btn btn-outline-warning w-100 mt-2"
+            style="display: none;"
+          >
+            <b>Resend OTP</b>
+          </button>
+
+          <!-- OTP MESSAGE -->
+          <div
+            id="otpMessage"
+            class="text-center mt-3"
+          ></div>
+
+        </div>
+
+
+        <!-- ================= FINAL SEND ================= -->
+
+        <button
+          type="submit"
+          id="finalSendBtn"
+          class="btn btn-primary btn-md w-100 mt-3"
+          style="display: none;"
+        >
           <b>Send Message</b>
         </button>
+
       </form>
     </div>
   </div>
@@ -1897,34 +1989,312 @@
     <!-- EmailJS -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
+```html
 <script>
   emailjs.init({
     publicKey: "TffHNVwaUvjaxjc7z"
   });
 
   document
-  .getElementById("contact-form")
-  .addEventListener("submit", function (event) {
+    .getElementById("contact-form")
+    .addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+
+      if (!/^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(email)) {
+        alert("Please enter a valid Gmail address.");
+        return;
+      }
+
+      // Mobile number validation
+      const phone = document.getElementById("phone").value.trim();
+
+      if (!/^[6-9][0-9]{9}$/.test(phone)) {
+        alert("Please enter a valid 10-digit mobile number.");
+        return;
+      }
+
+      document.getElementById("form-time").value =
+        new Date().toLocaleString();
+
+      emailjs.sendForm(
+        "service_1w4g919",
+        "template_74m5j7d",
+        this
+      ).then(
+        function () {
+          alert("Message sent successfully!");
+          document.getElementById("contact-form").reset();
+        },
+        function (error) {
+          alert("Failed to send message. Please try again.");
+          console.log(error);
+        }
+      );
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  emailjs.init({
+    publicKey: "TffHNVwaUvjaxjc7z"
+  });
+</script>
+<script>
+  const form = document.getElementById("contact-form");
+
+  const sendOtpBtn = document.getElementById("sendOtpBtn");
+  const verifyOtpBtn = document.getElementById("verifyOtpBtn");
+  const resendOtpBtn = document.getElementById("resendOtpBtn");
+
+  const otpSection = document.getElementById("otpSection");
+  const otpTimer = document.getElementById("otpTimer");
+  const otpMessage = document.getElementById("otpMessage");
+  const finalSendBtn = document.getElementById("finalSendBtn");
+
+  const emailInput = document.getElementById("email");
+
+  let timerInterval;
+  let otpVerified = false;
+
+  // ================= SEND OTP =================
+
+  async function sendOTP() {
+    const email = emailInput.value.trim();
+
+    // Validate Gmail address
+    if (!/^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(email)) {
+      alert("Please enter a valid Gmail address.");
+      return;
+    }
+
+    // Show OTP section immediately
+    otpSection.style.display = "block";
+    sendOtpBtn.style.display = "none";
+
+    // Start the countdown immediately
+    startTimer();
+
+    // Show sending message
+    otpMessage.innerHTML =
+      '<span class="text-warning">Sending OTP... Please check your Gmail.</span>';
+
+    try {
+      // Send email to the backend
+      const response = await fetch("http://localhost:5000/send-otp", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email: email
+        })
+      });
+
+      const data = await response.json();
+
+      // Check if OTP was sent successfully
+      if (data.success) {
+        otpMessage.innerHTML =
+          '<span class="text-success">OTP sent successfully! Check your Gmail.</span>';
+      } else {
+        otpMessage.innerHTML =
+          `<span class="text-danger">${data.message}</span>`;
+      }
+
+    } catch (error) {
+      console.error(error);
+
+      // Show connection error
+      otpMessage.innerHTML =
+        '<span class="text-danger">Unable to connect to OTP server.</span>';
+    }
+  }
+
+
+  // ================= SEND OTP BUTTON =================
+
+  sendOtpBtn.addEventListener("click", () => {
+
+    // Check all required form fields
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    sendOTP();
+  });
+
+
+  // ================= TIMER =================
+
+  function startTimer() {
+
+    clearInterval(timerInterval);
+
+    let timeLeft = 60;
+
+    // Show initial timer
+    otpTimer.innerHTML =
+      "OTP expires in <b>01:00</b>";
+
+    resendOtpBtn.style.display = "none";
+    verifyOtpBtn.style.display = "block";
+    verifyOtpBtn.disabled = false;
+
+    timerInterval = setInterval(() => {
+
+      timeLeft--;
+
+      const seconds = String(timeLeft).padStart(2, "0");
+
+      otpTimer.innerHTML =
+        `OTP expires in <b>00:${seconds}</b>`;
+
+      // When timer reaches zero
+      if (timeLeft <= 0) {
+
+        clearInterval(timerInterval);
+
+        otpTimer.innerHTML =
+          '<span class="text-danger">OTP expired</span>';
+
+        verifyOtpBtn.disabled = true;
+
+        resendOtpBtn.style.display = "block";
+      }
+
+    }, 1000);
+  }
+
+
+  // ================= VERIFY OTP =================
+
+  verifyOtpBtn.addEventListener("click", async () => {
+
+    const email = emailInput.value.trim();
+    const otp = document.getElementById("otp").value.trim();
+
+    // Validate 6-digit OTP
+    if (!/^\d{6}$/.test(otp)) {
+      otpMessage.innerHTML =
+        '<span class="text-danger">Enter a valid 6-digit OTP.</span>';
+      return;
+    }
+
+    verifyOtpBtn.disabled = true;
+    verifyOtpBtn.innerHTML = "<b>Verifying...</b>";
+
+    try {
+
+      // Send OTP to backend for verification
+      const response = await fetch("http://localhost:5000/verify-otp", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email: email,
+          otp: otp
+        })
+      });
+
+      const data = await response.json();
+
+      // OTP verified successfully
+      if (data.success) {
+
+        clearInterval(timerInterval);
+
+        otpVerified = true;
+
+        otpMessage.innerHTML =
+          '<span class="text-success fw-bold">✓ OTP verified successfully!</span>';
+
+        otpTimer.innerHTML =
+          '<span class="text-success">OTP Verified</span>';
+
+        verifyOtpBtn.style.display = "none";
+        resendOtpBtn.style.display = "none";
+
+        // Show final Send Message button
+        finalSendBtn.style.display = "block";
+
+      } else {
+
+        otpMessage.innerHTML =
+          `<span class="text-danger">${data.message}</span>`;
+
+        verifyOtpBtn.disabled = false;
+        verifyOtpBtn.innerHTML = "<b>Verify OTP</b>";
+      }
+
+    } catch (error) {
+
+      console.error(error);
+
+      otpMessage.innerHTML =
+        '<span class="text-danger">Unable to connect to OTP server.</span>';
+
+      verifyOtpBtn.disabled = false;
+      verifyOtpBtn.innerHTML = "<b>Verify OTP</b>";
+    }
+  });
+
+
+  // ================= RESEND OTP =================
+
+  resendOtpBtn.addEventListener("click", () => {
+
+    document.getElementById("otp").value = "";
+
+    // Send a new OTP and restart the timer
+    sendOTP();
+  });
+
+
+  // ================= FINAL SEND MESSAGE =================
+
+  form.addEventListener("submit", function (event) {
+
     event.preventDefault();
+
+    // Prevent sending without OTP verification
+    if (!otpVerified) {
+      alert("Please verify OTP first.");
+      return;
+    }
 
     document.getElementById("form-time").value =
       new Date().toLocaleString();
 
+    // Send final contact message using EmailJS
     emailjs.sendForm(
       "service_1w4g919",
       "template_74m5j7d",
       this
-    ).then(
-      function () {
-        alert("Message sent successfully!");
-        document.getElementById("contact-form").reset();
-      },
-      function (error) {
-        alert("Failed to send message. Please try again.");
-        console.log(error);
-      }
-    );
+    ).then(() => {
+
+      alert("Message sent successfully!");
+
+      form.reset();
+
+      otpSection.style.display = "none";
+      finalSendBtn.style.display = "none";
+      sendOtpBtn.style.display = "block";
+
+      otpVerified = false;
+
+    }).catch((error) => {
+
+      console.error(error);
+      alert("Failed to send message.");
+    });
+
   });
+
 </script>
+```
+
   </body>
 </html>
