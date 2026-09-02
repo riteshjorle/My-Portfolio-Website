@@ -795,6 +795,14 @@
       #training .card {
         height: auto !important;
       }
+
+
+      .email-icon.disabled {
+        pointer-events: none;
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
     </style>
 
     <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
@@ -1801,24 +1809,24 @@
 
         <!-- WhatsApp -->
 
-        <a
+        <!-- <a
           href="https://wa.me/918767160698"
           target="_blank"
           class="social-icon whatsapp-icon"
           title="WhatsApp"
         >
           <i class="bi bi-whatsapp"></i>
-        </a>
+        </a> -->
 
         <!-- Email -->
 
         <a
-          href="mailto:riteshjorle281@gmail.com"
-          class="social-icon email-icon"
-          title="Email"
+        href="mailto:riteshjorle281@gmail.com"
+        class="social-icon email-icon disabled"
+        title="Email"
         >
-          <i class="bi bi-envelope-fill"></i>
-        </a>
+       <i class="bi bi-envelope-fill"></i>
+      </a>
       </div>
     </section>
 
