@@ -2089,7 +2089,7 @@
 
     try {
       // Send email to the backend
-      const response = await fetch("http://localhost:5000/send-otp", {
+      const response = await fetch("https://otp-backend-gy5i.onrender.com/send-otp", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -2196,7 +2196,7 @@
     try {
 
       // Send OTP to backend for verification
-      const response = await fetch("http://localhost:5000/verify-otp", {
+      const response = await fetch("https://otp-backend-gy5i.onrender.com/verify-otp", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
