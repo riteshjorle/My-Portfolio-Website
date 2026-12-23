@@ -12,6 +12,8 @@ function createWindow() {
   const win = new BrowserWindow({
     width: 1200,
     height: 800,
+    show: false,
+    backgroundColor: "#000000",
     minWidth: 900,
     minHeight: 600,
 
@@ -28,6 +30,10 @@ function createWindow() {
   );
 
   win.loadURL(WEBSITE_URL);
+
+  win.once("ready-to-show", () => {
+    win.show();
+});
 
   win.webContents.setWindowOpenHandler(({ url }) => {
     shell.openExternal(url);
